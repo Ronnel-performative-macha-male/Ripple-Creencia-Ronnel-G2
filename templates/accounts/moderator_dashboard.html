@@ -1,15 +1,49 @@
 {% extends "base.html" %}
 {% block title %}Moderator Dashboard{% endblock %}
 {% block content %}
-<h2>Moderator Dashboard</h2>
-<p>Welcome, {{ user.first_name|default:user.username }}.</p>
+{% url 'board:list' as board_url %}
+<section class="hero">
+  <span class="badge">Moderator</span>
+  <h1 style="margin-top:12px">Moderator Dashboard</h1>
+  <p>Welcome, {{ user.first_name|default:user.username }}. Help keep Ripple a safe place to be heard.</p>
+  <div class="actions">
+    {% if board_url %}<a class="btn" href="{{ board_url }}">Review the Rant Board</a>{% endif %}
+    {% if user.is_staff %}<a class="btn ghost" href="/admin/">Manage users and tags</a>{% endif %}
+  </div>
+</section>
 
-<div class="card"><strong>Reports to review</strong><br>Coming soon: the Block/Report queue.</div>
+<div class="grid">
+  <article class="card feature"><h3>Total rants</h3><p class="stat">{{ stats.total }}</p></article>
+  <article class="card feature"><h3>Anonymous rants</h3><p class="stat">{{ stats.anonymous }}</p></article>
+  <article class="card feature"><h3>Posted today</h3><p class="stat">{{ stats.today }}</p></article>
+</div>
 
-<ul>
-  {% if user.is_staff %}
-    <li><a href="/admin/">Manage users and tags (Django admin)</a></li>
-  {% endif %}
-  <li><a href="{% url 'profile' %}">My profile</a></li>
-</ul>
+<div class="grid grid-2">
+  <article class="card feature">
+    <div class="icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 1-1h12l-2 5 2 5H5"/></svg>
+    </div>
+    <h3>Reports to review</h3>
+    <p class="muted">The Block / Report queue will show up here.</p>
+    <span class="badge">Coming soon</span>
+  </article>
+
+  <article class="card feature">
+    <div class="icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+    </div>
+    <h3>Shortcuts</h3>
+    <div class="toolbar" style="margin-top:12px">
+      {% if user.is_staff %}<a class="btn ghost sm" href="/admin/">Manage users and tags</a>{% endif %}
+      <a class="btn ghost sm" href="{% url 'profile' %}">My profile</a>
+    </div>
+  </article>
+</div>
+
+<h2 class="section-title">Latest rants</h2>
+{% for rant in latest %}
+  {% include "board/_rant_card.html" %}
+{% empty %}
+  <div class="empty">No rants yet.</div>
+{% endfor %}
 {% endblock %}
