@@ -11,6 +11,19 @@
   {% if rant.title %}<h3>{{ rant.title }}</h3>{% endif %}
   <div class="rant-body">{% if full %}{{ rant.content }}{% else %}{{ rant.content|truncatechars:300 }}{% endif %}</div>
 
+  {% if rant.can_react %}
+    <form class="reactions" method="post" action="{% url 'board:react' rant.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% for value, label, active in rant.reaction_options %}
+        <button type="submit" name="kind" value="{{ value }}" class="react{% if active %} active{% endif %}" aria-pressed="{% if active %}true{% else %}false{% endif %}">{{ label }}</button>
+      {% endfor %}
+    </form>
+  {% endif %}
+  {% if rant.show_support %}
+    <p class="support muted">Support received: {{ rant.support_total }}{% if rant.support_total %} ({% for label, n in rant.support_totals %}{% if n %}{{ label }} {{ n }}{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}){% endif %}</p>
+  {% endif %}
+
   <div class="actions">
     {% if not full %}<a href="{% url 'board:detail' rant.pk %}">Open</a>{% endif %}
     {% if rant.can_edit %}<a href="{% url 'board:edit' rant.pk %}">Edit</a>{% endif %}

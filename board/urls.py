@@ -11,4 +11,5 @@ urlpatterns = [
     path("<int:pk>/", views.rant_detail, name="detail"),
     path("<int:pk>/edit/", views.rant_edit, name="edit"),
     path("<int:pk>/delete/", views.rant_delete, name="delete"),
+    path("<int:pk>/react/", views.rant_react, name="react"),
 ]

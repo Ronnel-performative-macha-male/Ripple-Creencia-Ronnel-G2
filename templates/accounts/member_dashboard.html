@@ -17,8 +17,8 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     </div>
     <h3>Latest posts</h3>
-    <p class="muted">The Rant Board feed will show up here.</p>
-    <span class="badge">Coming soon</span>
+    <p class="muted">You have posted {{ my_count }} rant{{ my_count|pluralize }}.</p>
+    <a class="btn sm" href="{% url 'board:create' %}">Post a rant</a>
   </article>
   <article class="card feature">
     <div class="icon" aria-hidden="true">
@@ -37,4 +37,11 @@
     <span class="badge">Coming soon</span>
   </article>
 </div>
+
+<h2 class="section-title">Latest on the board</h2>
+{% for rant in latest %}
+  {% include "board/_rant_card.html" %}
+{% empty %}
+  <div class="empty">No rants yet. Be the first to post one.</div>
+{% endfor %}
 {% endblock %}

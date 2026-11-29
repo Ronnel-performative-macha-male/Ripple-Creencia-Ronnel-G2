@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django import forms
 from django.utils import timezone
 
@@ -5,6 +7,7 @@ from .models import Rant
 
 MIN_LENGTH = 10
 DAILY_LIMIT = 10
+DUPLICATE_WINDOW = timedelta(minutes=2)
 
 
 class RantForm(forms.ModelForm):
@@ -43,9 +46,18 @@ class RantForm(forms.ModelForm):
         # Business rule: limit new rants per day (editing is not limited).
         if self.instance.pk is None and self.user is not None:
             start = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
-            today = Rant.objects.filter(author=self.user, created_at__gte=start).count()
+            today = Rant.all_objects.filter(author=self.user, created_at__gte=start).count()
             if today >= DAILY_LIMIT:
                 raise forms.ValidationError(
                     f"You can post up to {DAILY_LIMIT} rants per day. Take a break and come back tomorrow."
                 )
+            # Business rule: block an identical rant posted again within 2 minutes
+            # (accidental double submit / refresh).
+            content = cleaned.get("content")
+            if content and Rant.all_objects.filter(
+                author=self.user,
+                content=content,
+                created_at__gte=timezone.now() - DUPLICATE_WINDOW,
+            ).exists():
+                raise forms.ValidationError("You already posted this rant a moment ago.")
         return cleaned
