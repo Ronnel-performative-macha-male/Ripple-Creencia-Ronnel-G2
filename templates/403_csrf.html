@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Form expired{% endblock %}
+{% block content %}
+<div class="empty" style="padding:48px 22px">
+  <h1>This form has expired</h1>
+  <p>For your security the form could not be verified. Please go back, refresh the page and try again.</p>
+  <a class="btn" href="{% url 'dashboard' %}">Back to my dashboard</a>
+</div>
+{% endblock %}

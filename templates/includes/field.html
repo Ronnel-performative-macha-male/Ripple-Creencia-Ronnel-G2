@@ -6,14 +6,14 @@
 {% if field.widget_type == "checkbox" %}
   <div class="field field-check{% if field.errors %} has-error{% endif %}">
     <label for="{{ field.id_for_label }}">{{ field }} {{ field.label }}</label>
-    {% if field.help_text %}<div class="helptext">{{ field.help_text|safe }}</div>{% endif %}
+    {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}
     {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
   </div>
 {% elif field.widget_type == "checkboxselectmultiple" %}
   <div class="field chip-group{% if field.errors %} has-error{% endif %}">
     <div class="label">{{ field.label }}</div>
     {{ field }}
-    {% if field.help_text %}<div class="helptext">{{ field.help_text|safe }}</div>{% endif %}
+    {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}
     {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
   </div>
 {% else %}
@@ -28,7 +28,7 @@
         </button>
       {% endif %}
     </div>
-    {% if field.help_text %}<div class="helptext">{{ field.help_text|safe }}</div>{% endif %}
+    {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}
     {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
   </div>
 {% endif %}
