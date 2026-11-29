@@ -10,6 +10,7 @@ __pycache__/
 
 # Local database file (the project must use PostgreSQL)
 db.sqlite3
+test_db.sqlite3
 
 # Editor / OS
 .vscode/
