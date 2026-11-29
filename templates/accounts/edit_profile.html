@@ -2,21 +2,39 @@
 {% block title %}Edit Profile{% endblock %}
 {% block content %}
 <a class="back-link" href="{% url 'profile' %}">&larr; Back to profile</a>
-<div class="page-head"><h1>Edit profile</h1></div>
+<div class="page-head">
+  <div>
+    <h1>Edit profile</h1>
+    <p>Update your details and the tags that describe you.</p>
+  </div>
+</div>
 
-<form class="card form-card" method="post" novalidate>
-  {% csrf_token %}
-  {% if form.non_field_errors %}<div class="msg error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
-  <div class="row-2">
-    {% include "includes/field.html" with field=form.first_name %}
-    {% include "includes/field.html" with field=form.last_name %}
-  </div>
-  {% include "includes/field.html" with field=form.email %}
-  {% include "includes/field.html" with field=form.bio %}
-  {% include "includes/field.html" with field=form.tags %}
-  <div class="form-actions">
-    <button class="btn" type="submit">Save changes</button>
-    <a class="btn ghost" href="{% url 'profile' %}">Cancel</a>
-  </div>
-</form>
+<div class="split">
+  <form class="card form-card split-main" method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="msg error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    <div class="row-2">
+      {% include "includes/field.html" with field=form.first_name %}
+      {% include "includes/field.html" with field=form.last_name %}
+    </div>
+    {% include "includes/field.html" with field=form.email %}
+    {% include "includes/field.html" with field=form.bio %}
+    {% include "includes/field.html" with field=form.tags %}
+    <div class="form-actions">
+      <button class="btn" type="submit">Save changes</button>
+      <a class="btn ghost" href="{% url 'profile' %}">Cancel</a>
+    </div>
+  </form>
+
+  <aside class="split-side">
+    <div class="card side-card">
+      <h3>About your profile</h3>
+      <ul class="tips">
+        <li>Your bio can be up to 300 characters.</li>
+        <li>Mood and interest tags will be used to match you with people who feel the same way.</li>
+        <li>Your username and role can't be changed here.</li>
+      </ul>
+    </div>
+  </aside>
+</div>
 {% endblock %}
