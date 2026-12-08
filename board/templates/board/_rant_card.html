@@ -5,7 +5,7 @@
       <strong>{{ rant.shown_author }}</strong>
       <time datetime="{{ rant.created_at|date:'c' }}">{{ rant.created_at|date:"M j, Y g:i A" }}</time>{% if rant.was_edited %} &middot; edited{% endif %}
     </div>
-    {% if rant.mood %}<span class="tag">{{ rant.mood.name }}</span>{% endif %}
+    {% if rant.mood %}{% if show_category %}<a class="tag" style="text-decoration:none" href="{% url 'moderator_rants' %}?category={{ rant.mood_id }}">{{ rant.mood.name }}</a>{% else %}<span class="tag">{{ rant.mood.name }}</span>{% endif %}{% elif show_category %}<a class="tag" style="text-decoration:none" href="{% url 'moderator_rants' %}?category=none">Uncategorized</a>{% endif %}
   </div>
 
   {% if rant.title %}<h3>{{ rant.title }}</h3>{% endif %}
@@ -27,6 +27,7 @@
   <div class="actions">
     {% if not full %}<a href="{% url 'board:detail' rant.pk %}">Open</a>{% endif %}
     {% if rant.can_edit %}<a href="{% url 'board:edit' rant.pk %}">Edit</a>{% endif %}
+    {% if rant.can_report %}<a href="{% url 'safety:report_rant' rant.pk %}">Report</a>{% endif %}
     {% if rant.can_delete %}<a class="delete" href="{% url 'board:delete' rant.pk %}">Delete</a>{% endif %}
   </div>
 </article>

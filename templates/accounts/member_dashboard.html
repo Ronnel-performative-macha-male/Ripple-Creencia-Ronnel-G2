@@ -25,16 +25,18 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
     </div>
     <h3>Daily mood check-in</h3>
-    <p class="muted">A quick way to log how you're feeling.</p>
-    <span class="badge">Coming soon</span>
+    {% if today_mood %}<p class="muted">Today you're feeling <strong>{{ today_mood.mood.name }}</strong>.</p>
+    <a class="btn ghost sm" href="{% url 'wellbeing:mood' %}">Update</a>
+    {% else %}<p class="muted">A quick way to log how you're feeling.</p>
+    <a class="btn sm" href="{% url 'wellbeing:mood' %}">Check in</a>{% endif %}
   </article>
   <article class="card feature">
     <div class="icon" aria-hidden="true">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><circle cx="12" cy="8" r="4"/></svg>
     </div>
-    <h3>My chats</h3>
-    <p class="muted">Your private conversations will live here.</p>
-    <span class="badge">Coming soon</span>
+    <h3>Talk to someone</h3>
+    <p class="muted">{% if active_chats %}You have {{ active_chats }} active chat{{ active_chats|pluralize }}.{% else %}Get matched with a peer who wants to share or listen.{% endif %}</p>
+    <div class="toolbar"><a class="btn sm" href="{% url 'connect:home' %}">Find a match</a>{% if active_chats %}<a class="btn ghost sm" href="{% url 'connect:chats' %}">My chats</a>{% endif %}</div>
   </article>
 </div>
 

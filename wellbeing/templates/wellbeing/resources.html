@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Help and hotlines{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Help and hotlines</h1>
+    <p>Ripple is peer support, not a crisis service. If you are struggling, these free lines in the Philippines are staffed by trained people.</p>
+  </div>
+</div>
+
+<div class="msg error" role="alert">
+  <strong>In immediate danger?</strong> Call <a href="tel:911"><strong>911</strong></a> now, or go to the nearest emergency room.
+</div>
+
+<div class="grid grid-2">
+  <article class="card feature">
+    <h3>NCMH Crisis Hotline</h3>
+    <p class="muted">National Center for Mental Health. Counselors for mental health crises and suicide prevention, 24/7.</p>
+    <ul class="contact-list">
+      <li><a href="tel:1553">1553</a> <span class="muted">(landline)</span></li>
+      <li><a href="tel:+639178998727">0917-899-8727</a> <span class="muted">(Globe / TM)</span></li>
+      <li><a href="tel:+639663514518">0966-351-4518</a> <span class="muted">(Globe / TM)</span></li>
+    </ul>
+  </article>
+  <article class="card feature">
+    <h3>Hopeline (Natasha Goulbourn Foundation)</h3>
+    <p class="muted">Free, 24/7 support for anxiety, depression, loneliness, self-harm and suicidal thoughts.</p>
+    <ul class="contact-list">
+      <li><a href="tel:+63288044673">(02) 8804-4673</a></li>
+      <li><a href="tel:+639175584673">0917-558-4673</a></li>
+      <li><a href="tel:+639188734673">0918-873-4673</a></li>
+    </ul>
+  </article>
+  <article class="card feature">
+    <h3>In Touch Community Services</h3>
+    <p class="muted">Volunteer-run crisis line, 24/7, 365 days a year.</p>
+    <ul class="contact-list">
+      <li><a href="tel:+63288937603">(02) 8893-7603</a></li>
+      <li><a href="tel:+639178001123">0917-800-1123</a> <span class="muted">(Globe)</span></li>
+      <li><a href="tel:+639190560709">0919-056-0709</a> <span class="muted">(Smart)</span></li>
+    </ul>
+  </article>
+  <article class="card feature">
+    <h3>Tawag Paglaum - Centro Bisaya</h3>
+    <p class="muted">Volunteer crisis line for emotional and suicidal crises, 24/7. Cebu and Visayas.</p>
+    <ul class="contact-list">
+      <li><a href="tel:+639664679626">0966-467-9626</a></li>
+    </ul>
+  </article>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <h3>If you are worried about a friend</h3>
+  <ul class="tips">
+    <li>Ask directly and calmly how they are, then listen without judging.</li>
+    <li>Stay with them or keep in touch, and encourage them to call one of the lines above.</li>
+    <li>If they may act on thoughts of harming themselves, call 911.</li>
+  </ul>
+  <p class="muted" style="margin-top:14px">Numbers and coverage can change. If a line does not connect, try another one on this page.
+  {% if user.is_authenticated %}Spotted something concerning on Ripple? Use the <strong>Report</strong> option so a moderator can look.{% endif %}</p>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Mood check-in{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Daily mood check-in</h1>
+    <p>A quick, private way to notice how you're doing. Only you can see this.</p>
+  </div>
+</div>
+
+<div class="split">
+  <section class="split-main">
+    <form class="card form-card" method="post" novalidate>
+      {% csrf_token %}
+      {% if today_checkin %}<p class="muted">You checked in today as <strong>{{ today_checkin.mood.name }}</strong>. You can change it until midnight.</p>{% endif %}
+      {% include "includes/field.html" with field=form.mood %}
+      {% include "includes/field.html" with field=form.note %}
+      <div class="form-actions">
+        <button class="btn" type="submit">{% if today_checkin %}Update check-in{% else %}Save check-in{% endif %}</button>
+        <a class="btn ghost" href="{% url 'dashboard' %}">Back</a>
+      </div>
+    </form>
+
+    <h2 class="section-title">Last 14 days</h2>
+    <ul class="history">
+      {% for day, c in history %}
+        <li class="history-row{% if not c %} is-empty{% endif %}">
+          <time datetime="{{ day|date:'Y-m-d' }}">{{ day|date:"D, M j" }}</time>
+          {% if c %}<span class="tag">{{ c.mood.name }}</span><span class="muted">{{ c.note }}</span>{% else %}<span class="muted">No check-in</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <aside class="split-side">
+    <div class="card side-card">
+      <h3>Your streak</h3>
+      <p class="stat">{{ streak }} day{{ streak|pluralize }}</p>
+      <p class="muted">{{ total }} check-in{{ total|pluralize }} so far.</p>
+    </div>
+    <div class="card side-card">
+      <h3>Need more than a check-in?</h3>
+      <p class="muted">You can <a href="{% url 'board:create' %}">post a rant</a>, <a href="{% url 'connect:home' %}">talk to a peer</a>, or see <a href="{% url 'wellbeing:resources' %}">crisis hotlines</a>.</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

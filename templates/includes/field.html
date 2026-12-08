@@ -9,7 +9,7 @@
     {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}
     {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
   </div>
-{% elif field.widget_type == "checkboxselectmultiple" %}
+{% elif field.widget_type == "checkboxselectmultiple" or field.widget_type == "radioselect" %}
   <div class="field chip-group{% if field.errors %} has-error{% endif %}">
     <div class="label">{{ field.label }}</div>
     {{ field }}

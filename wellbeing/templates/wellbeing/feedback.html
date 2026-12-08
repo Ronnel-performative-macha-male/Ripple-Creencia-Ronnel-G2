@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Tell us what you think</h1>
+    <p>A one-minute survey. It helps improve Ripple for everyone.</p>
+  </div>
+</div>
+<form class="card form-card narrow" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="msg error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  {% include "includes/field.html" with field=form.ease_of_use %}
+  {% include "includes/field.html" with field=form.helpfulness %}
+  {% include "includes/field.html" with field=form.felt_safe %}
+  {% include "includes/field.html" with field=form.would_recommend %}
+  {% include "includes/field.html" with field=form.comments %}
+  <div class="form-actions">
+    <button class="btn" type="submit">Send feedback</button>
+    <a class="btn ghost" href="{% url 'dashboard' %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Report #{{ report.pk }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'safety:queue' %}">&larr; All reports</a>
+<div class="page-head">
+  <div>
+    <h1>Report #{{ report.pk }}</h1>
+    <p>{{ report.get_kind_display }} &middot; {{ report.get_reason_display }} &middot; <span class="badge">{{ report.get_status_display }}</span></p>
+  </div>
+</div>
+
+<div class="split">
+  <section class="split-main">
+    <div class="card">
+      <h3>Reported content</h3>
+      {% if report.reported_text %}<div class="rant-body">{{ report.reported_text }}</div>{% else %}<p class="muted">No text. This report is about the member's behaviour in a chat.</p>{% endif %}
+      {% if rant and rant.is_deleted %}<p class="muted" style="margin-top:12px">This rant has been removed.</p>{% endif %}
+      {% if report.details %}<h3 style="margin-top:18px">Reporter's note</h3><p class="rant-body">{{ report.details }}</p>{% endif %}
+    </div>
+
+    {% if report.status == 'open' %}
+    <form class="card form-card" method="post" novalidate>
+      {% csrf_token %}
+      {% include "includes/field.html" with field=form.note %}
+      <div class="form-actions">
+        <button class="btn ghost" type="submit" name="action" value="dismiss">Dismiss report</button>
+        {% if can_remove_rant %}<button class="btn danger" type="submit" name="action" value="remove_rant" data-confirm="Remove this rant from the board?">Remove rant</button>{% endif %}
+        {% if can_suspend %}<button class="btn danger" type="submit" name="action" value="suspend_user" data-confirm="Suspend {{ report.reported_user.username }}? They will be logged out and unable to sign in.">Suspend member</button>{% endif %}
+      </div>
+    </form>
+    {% else %}
+    <div class="card">
+      <h3>Handled</h3>
+      <p class="muted">{{ report.resolution }}{% if report.handled_by %} &middot; by {{ report.handled_by.username }}{% endif %}{% if report.handled_at %} &middot; {{ report.handled_at|date:"M j, g:i A" }}{% endif %}</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <aside class="split-side">
+    <div class="card side-card">
+      <h3>People</h3>
+      <dl class="details" style="margin-top:0">
+        <dt>Reporter</dt><dd>{{ report.reporter.username }}</dd>
+        <dt>Reported</dt><dd>{{ report.reported_user.username }}{% if not report.reported_user.is_active %} <span class="badge">Suspended</span>{% endif %}</dd>
+        <dt>Filed</dt><dd>{{ report.created_at|date:"M j, Y g:i A" }}</dd>
+      </dl>
+    </div>
+  </aside>
+</div>
+{% endblock %}
