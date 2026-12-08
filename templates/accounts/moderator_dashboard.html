@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Moderator Dashboard{% endblock %}
+{% block extra_head %}
+<style>
+  a.stat-link { display: block; text-decoration: none; color: inherit; transition: border-color .15s, background .15s; }
+  a.stat-link:hover, a.stat-link:focus-visible { border-color: var(--link); background: var(--surface-2); color: inherit; }
+  a.stat-link .go { font-size: .85rem; font-weight: 600; color: var(--link); margin-top: 8px; }
+  .cat-card { margin-bottom: 16px; }
+  .cat-card .mood-list { margin-top: 12px; }
+  .cat-card .mood-chip span { opacity: .75; margin-left: 4px; }
+</style>
+{% endblock %}
+{% block content %}
+{% url 'board:list' as board_url %}
+<section class="hero">
+  <span class="badge">Moderator</span>
+  <h1 style="margin-top:12px">Moderator Dashboard</h1>
+  <p>Welcome, {{ user.first_name|default:user.username }}. Help keep Ripple a safe place to be heard.</p>
+  <div class="actions">
+    {% if board_url %}<a class="btn" href="{{ board_url }}">Review the Rant Board</a>{% endif %}
+    {% if user.is_staff %}<a class="btn ghost" href="/admin/">Manage users and tags</a>{% endif %}
+  </div>
+</section>
+
+<div class="grid">
+  <a class="card feature stat-link" href="{% url 'moderator_rants' %}">
+    <h3>Total rants</h3><p class="stat">{{ stats.total }}</p><p class="go">View all rants &rarr;</p>
+  </a>
+  <a class="card feature stat-link" href="{% url 'moderator_rants' %}?type=anonymous">
+    <h3>Anonymous rants</h3><p class="stat">{{ stats.anonymous }}</p><p class="go">View anonymous rants &rarr;</p>
+  </a>
+  <article class="card feature"><h3>Posted today</h3><p class="stat">{{ stats.today }}</p></article>
+</div>
+
+<div class="grid">
+  <article class="card feature">
+    <div class="icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 1-1h12l-2 5 2 5H5"/></svg>
+    </div>
+    <h3>Reports to review</h3>
+    <p class="stat">{{ open_reports }}</p>
+    <p class="muted">open report{{ open_reports|pluralize }}</p>
+    <a class="btn sm" href="{% url 'safety:queue' %}">Open the queue</a>
+  </article>
+
+  <article class="card feature">
+    <div class="icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+    </div>
+    <h3>Shortcuts</h3>
+    <div class="toolbar" style="margin-top:12px">
+      {% if user.is_staff %}<a class="btn ghost sm" href="/admin/">Manage users and tags</a>{% endif %}
+      <a class="btn ghost sm" href="{% url 'profile' %}">My profile</a>
+    </div>
+  </article>
+
+  <article class="card feature">
+    <h3>Tester feedback</h3>
+    {% if feedback.n %}<p class="muted">{{ feedback.n }} response{{ feedback.n|pluralize }}. Average (out of 5): ease {{ feedback.ease|floatformat:1 }}, helpful {{ feedback.helpful|floatformat:1 }}, safe {{ feedback.safe|floatformat:1 }}.</p>
+    {% else %}<p class="muted">No feedback yet.</p>{% endif %}
+    {% if user.is_staff %}<a class="btn ghost sm" href="/admin/wellbeing/feedback/">Read responses</a>{% endif %}
+  </article>
+</div>
+
+<div class="card cat-card">
+  <h3>Rants by category</h3>
+  <p class="muted">Categories come from the mood each member picked. Click one to see its rants.</p>
+  {% if categories or uncategorized %}
+    <div class="mood-list">
+      {% for c in categories %}
+        <a class="mood-chip" href="{% url 'moderator_rants' %}?category={{ c.id }}">{{ c.name }} <span>{{ c.count }}</span></a>
+      {% endfor %}
+      {% if uncategorized %}<a class="mood-chip" href="{% url 'moderator_rants' %}?category=none">Uncategorized <span>{{ uncategorized }}</span></a>{% endif %}
+    </div>
+  {% else %}
+    <p class="muted">No rants yet.</p>
+  {% endif %}
+</div>
+
+<h2 class="section-title">Latest rants</h2>
+{% for rant in latest %}
+  {% include "board/_rant_card.html" with show_category=True %}
+{% empty %}
+  <div class="empty">No rants yet.</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'board:list' %}">&larr; Back to the board</a>
+<div class="page-head">
+  <div>
+    <h1>{{ mode }}</h1>
+    <p>Share your thoughts safely with the community.</p>
+  </div>
+</div>
+
+<div class="split">
+  <form class="card form-card split-main" method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="msg error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    <div class="row-2">
+      {% include "includes/field.html" with field=form.title %}
+      {% include "includes/field.html" with field=form.mood %}
+    </div>
+    {% include "includes/field.html" with field=form.content %}
+    {% include "includes/field.html" with field=form.is_anonymous %}
+    <div class="form-actions">
+      <button class="btn" type="submit">{% if form.instance.pk %}Update rant{% else %}Post{% endif %}</button>
+      <a class="btn ghost" href="{% url 'board:list' %}">Cancel</a>
+    </div>
+  </form>
+
+  <aside class="split-side">
+    <div class="card side-card">
+      <h3>Before you post</h3>
+      <ul class="tips">
+        <li>Write at least 10 characters, up to 1000.</li>
+        <li>Turn on <strong>Post anonymously</strong> to hide your username from other members.</li>
+        <li>Picking a mood helps others find posts they can relate to.</li>
+        <li>You can post up to 10 rants a day. Editing doesn't count.</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}

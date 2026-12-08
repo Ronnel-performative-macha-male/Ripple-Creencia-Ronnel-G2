@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'moderator_dashboard' %}">&larr; Back to dashboard</a>
+<div class="page-head">
+  <div>
+    <h1>{{ heading }}{% if category_name %} &middot; {{ category_name }}{% endif %}</h1>
+    <p>Moderator view. You can see who wrote anonymous rants so reports can be reviewed.</p>
+  </div>
+</div>
+
+<div class="split side-first">
+  <section class="split-main" aria-label="Rants">
+    <div class="toolbar tabs">
+      <a class="pill{% if kind == 'all' %} is-active{% endif %}" href="?{% if category %}category={{ category }}{% endif %}">All rants ({{ all_total }})</a>
+      <a class="pill{% if kind == 'anonymous' %} is-active{% endif %}" href="?{% if category %}category={{ category }}&amp;{% endif %}type=anonymous">Anonymous ({{ anonymous_total }})</a>
+      {% if page.paginator.count %}<span class="count muted">{{ page.paginator.count }} post{{ page.paginator.count|pluralize }}</span>{% endif %}
+    </div>
+
+    {% for rant in page.object_list %}
+      {% include "board/_rant_card.html" with show_category=True %}
+    {% empty %}
+      <div class="empty"><p>No rants match this filter.</p></div>
+    {% endfor %}
+
+    {% if page.has_other_pages %}
+      <nav class="pager" aria-label="Pagination">
+        {% if page.has_previous %}
+          <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page.previous_page_number }}">&larr; Newer</a>
+        {% else %}<span></span>{% endif %}
+        <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}
+          <a href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page.next_page_number }}">Older &rarr;</a>
+        {% else %}<span></span>{% endif %}
+      </nav>
+    {% endif %}
+  </section>
+
+  <aside class="split-side">
+    <div class="card side-card">
+      <h3>Categories</h3>
+      <div class="mood-list" style="margin-top:12px">
+        <a class="mood-chip{% if not category %} is-active{% endif %}" href="?{% if kind == 'anonymous' %}type=anonymous{% endif %}">All categories ({{ type_total }})</a>
+        {% for c in categories %}
+          <a class="mood-chip{% if category == c.id|stringformat:'s' %} is-active{% endif %}" href="?{% if kind == 'anonymous' %}type=anonymous&amp;{% endif %}category={{ c.id }}">{{ c.name }} ({{ c.count }})</a>
+        {% endfor %}
+        <a class="mood-chip{% if category == 'none' %} is-active{% endif %}" href="?{% if kind == 'anonymous' %}type=anonymous&amp;{% endif %}category=none">Uncategorized ({{ uncategorized }})</a>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

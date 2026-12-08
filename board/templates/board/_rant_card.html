@@ -1,0 +1,33 @@
+<article class="rant">
+  <div class="rant-head">
+    <span class="avatar{% if rant.is_anonymous %} anon{% endif %}" aria-hidden="true">{% if rant.is_anonymous %}?{% elif rant.is_mine %}{{ rant.author.username|first|upper }}{% else %}{{ rant.shown_author|first|upper }}{% endif %}</span>
+    <div class="meta">
+      <strong>{{ rant.shown_author }}</strong>
+      <time datetime="{{ rant.created_at|date:'c' }}">{{ rant.created_at|date:"M j, Y g:i A" }}</time>{% if rant.was_edited %} &middot; edited{% endif %}
+    </div>
+    {% if rant.mood %}{% if show_category %}<a class="tag" style="text-decoration:none" href="{% url 'moderator_rants' %}?category={{ rant.mood_id }}">{{ rant.mood.name }}</a>{% else %}<span class="tag">{{ rant.mood.name }}</span>{% endif %}{% elif show_category %}<a class="tag" style="text-decoration:none" href="{% url 'moderator_rants' %}?category=none">Uncategorized</a>{% endif %}
+  </div>
+
+  {% if rant.title %}<h3>{{ rant.title }}</h3>{% endif %}
+  <div class="rant-body">{% if full %}{{ rant.content }}{% else %}{{ rant.content|truncatechars:300 }}{% endif %}</div>
+
+  {% if rant.can_react %}
+    <form class="reactions" method="post" action="{% url 'board:react' rant.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% for value, label, active in rant.reaction_options %}
+        <button type="submit" name="kind" value="{{ value }}" class="react{% if active %} active{% endif %}" aria-pressed="{% if active %}true{% else %}false{% endif %}">{{ label }}</button>
+      {% endfor %}
+    </form>
+  {% endif %}
+  {% if rant.show_support %}
+    <p class="support muted">Support received: {{ rant.support_total }}{% if rant.support_total %} ({% for label, n in rant.support_totals %}{% if n %}{{ label }} {{ n }}{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}){% endif %}</p>
+  {% endif %}
+
+  <div class="actions">
+    {% if not full %}<a href="{% url 'board:detail' rant.pk %}">Open</a>{% endif %}
+    {% if rant.can_edit %}<a href="{% url 'board:edit' rant.pk %}">Edit</a>{% endif %}
+    {% if rant.can_report %}<a href="{% url 'safety:report_rant' rant.pk %}">Report</a>{% endif %}
+    {% if rant.can_delete %}<a class="delete" href="{% url 'board:delete' rant.pk %}">Delete</a>{% endif %}
+  </div>
+</article>

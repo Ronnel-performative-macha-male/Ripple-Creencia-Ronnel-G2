@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My chats{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>My chats</h1>
+    <p>Your private one-to-one conversations.</p>
+  </div>
+  <div class="toolbar"><a class="btn ghost" href="{% url 'safety:blocked' %}">Blocked members</a><a class="btn" href="{% url 'connect:home' %}">Find a match</a></div>
+</div>
+<div class="narrow">
+{% for c in conversations %}
+  <a class="card chat-row" href="{% url 'connect:chat' c.pk %}">
+    <span class="avatar" aria-hidden="true">{{ c.partner.username|first|upper }}</span>
+    <span class="chat-row-main">
+      <strong>{{ c.partner.username }}</strong>
+      <span class="muted">{% if c.last_text %}{{ c.last_text|truncatechars:80 }}{% else %}No messages yet{% endif %}</span>
+    </span>
+    {% if not c.is_active %}<span class="badge">Ended</span>{% endif %}
+  </a>
+{% empty %}
+  <div class="empty">No chats yet. <a href="{% url 'connect:home' %}">Find a match</a> to start one.</div>
+{% endfor %}
+</div>
+{% endblock %}
