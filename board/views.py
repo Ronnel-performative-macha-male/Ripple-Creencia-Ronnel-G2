@@ -10,6 +10,8 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from accounts.models import Tag, User
 
+from safety.models import Block
+
 from .forms import RantForm
 from .models import Rant, Reaction
 
@@ -43,6 +45,7 @@ def decorate(rants, user):
         # Reactions: members react to other people's rants; totals are private.
         rant.my_reaction = mine.get(rant.pk, "")
         rant.can_react = user.role == User.MEMBER and not rant.is_mine
+        rant.can_report = rant.can_react
         rant.reaction_options = [
             (value, label, rant.my_reaction == value) for value, label in Reaction.KIND_CHOICES
         ]
@@ -57,9 +60,21 @@ def _all_rants():
     return Rant.objects.select_related("author", "mood").order_by("-created_at", "-id")
 
 
+def _board_rants(user):
+    """The board as `user` sees it: public rants by members they blocked are hidden.
+
+    Anonymous rants are never hidden this way, because hiding them would reveal who wrote them.
+    """
+    qs = _all_rants()
+    hidden = Block.blocked_by(user)
+    if hidden:
+        qs = qs.exclude(is_anonymous=False, author_id__in=hidden)
+    return qs
+
+
 def latest_rants(user, limit=3):
     """Newest rants on the board, prepared for `user` (honours anonymity)."""
-    return decorate(_all_rants()[:limit], user)
+    return decorate(_board_rants(user)[:limit], user)
 
 
 def rants_by(user, limit=10):
@@ -69,7 +84,7 @@ def rants_by(user, limit=10):
 
 @login_required
 def rant_list(request):
-    qs = _all_rants()
+    qs = _board_rants(request.user)
     mood_id = request.GET.get("mood", "")
     # isascii() + isdecimal() + length cap: "²" or a 50-digit number must not crash the page.
     if mood_id.isascii() and mood_id.isdecimal() and len(mood_id) <= 9:

@@ -8,6 +8,9 @@ __pycache__/
 # Secrets
 .env
 
+# Output of collectstatic
+staticfiles/
+
 # Local database file (the project must use PostgreSQL)
 db.sqlite3
 test_db.sqlite3

@@ -440,3 +440,33 @@ dl.details dd { margin: 0; overflow-wrap: anywhere; }
 .react.active{background:var(--accent,#7c5cff);border-color:transparent;color:#fff}
 .support{font-size:.9rem;margin:8px 0 0}
 .stat{font-size:2rem;font-weight:800;margin:6px 0 0}
+
+/* Wellbeing: mood history, contact lists */
+.history { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 6px; }
+.history-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line-soft); border-radius: var(--radius-sm); background: var(--surface); }
+.history-row time { min-width: 96px; font-size: 0.85rem; font-weight: 600; color: var(--faint); }
+.history-row.is-empty { background: transparent; }
+.contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.contact-list a { font-weight: 700; font-size: 1.05rem; }
+
+/* Chat */
+.chat-row { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; margin-bottom: 12px; }
+.chat-row:hover { border-color: var(--line); color: inherit; }
+.chat-row-main { display: grid; min-width: 0; flex: 1; }
+.chat-row-main .muted { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-card { padding: 0; overflow: hidden; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line-soft); flex-wrap: wrap; }
+.chat-head .meta { display: grid; line-height: 1.3; }
+.chat-tools { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+form.inline { display: inline; margin: 0; }
+.chat-thread { height: min(56vh, 520px); overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.chat-empty { margin: auto; }
+.bubble { max-width: 78%; padding: 10px 14px; border-radius: 16px; background: var(--surface-2); align-self: flex-start; }
+.bubble.mine { align-self: flex-end; background: rgba(111, 85, 189, 0.45); }
+.bubble-text { white-space: pre-line; overflow-wrap: anywhere; }
+.bubble-meta { margin-top: 4px; font-size: 0.72rem; color: var(--faint); }
+.chat-form { display: flex; gap: 10px; align-items: flex-end; padding: 14px 18px; border-top: 1px solid var(--line-soft); }
+.chat-form textarea { flex: 1; min-height: 48px; resize: none; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid transparent; background: var(--field); color: var(--text); font: inherit; }
+.chat-form textarea:focus { outline: 2px solid var(--link); }
+.chat-ended { padding: 14px 18px; margin: 0; border-top: 1px solid var(--line-soft); }
+@media (max-width: 560px) { .bubble { max-width: 90%; } }

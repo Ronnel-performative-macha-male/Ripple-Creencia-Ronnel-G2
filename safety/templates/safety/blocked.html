@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Blocked members{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Blocked members</h1>
+    <p>You won't be matched with these members, and their public rants are hidden from your board.</p>
+  </div>
+</div>
+<div class="narrow">
+{% for b in blocks %}
+  <div class="card chat-row">
+    <span class="avatar" aria-hidden="true">{{ b.blocked.username|first|upper }}</span>
+    <span class="chat-row-main"><strong>{{ b.blocked.username }}</strong><span class="muted">Blocked {{ b.created_at|date:"M j, Y" }}</span></span>
+    <form method="post" action="{% url 'safety:unblock' b.pk %}">{% csrf_token %}<button class="btn ghost sm" type="submit">Unblock</button></form>
+  </div>
+{% empty %}
+  <div class="empty">You haven't blocked anyone.</div>
+{% endfor %}
+</div>
+{% endblock %}

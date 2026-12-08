@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Reports to review</h1>
+    <p>{{ open_count }} open report{{ open_count|pluralize }}.</p>
+  </div>
+</div>
+<div class="toolbar tabs">
+  {% for value, label in statuses %}
+    <a class="pill{% if status == value %} is-active{% endif %}" href="?status={{ value }}">{{ label }}</a>
+  {% endfor %}
+</div>
+{% for r in page %}
+  <a class="card chat-row" href="{% url 'safety:report_detail' r.pk %}">
+    <span class="chat-row-main">
+      <strong>{{ r.get_kind_display }} &middot; {{ r.get_reason_display }}</strong>
+      <span class="muted">Reported member: {{ r.reported_user.username }} &middot; by {{ r.reporter.username }} &middot; {{ r.created_at|date:"M j, g:i A" }}</span>
+    </span>
+    <span class="badge">{{ r.get_status_display }}</span>
+  </a>
+{% empty %}
+  <div class="empty">Nothing here. The board is quiet.</div>
+{% endfor %}
+{% if page.has_other_pages %}
+<div class="pager">
+  {% if page.has_previous %}<a href="?status={{ status }}&page={{ page.previous_page_number }}">&larr; Newer</a>{% else %}<span></span>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?status={{ status }}&page={{ page.next_page_number }}">Older &rarr;</a>{% else %}<span></span>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

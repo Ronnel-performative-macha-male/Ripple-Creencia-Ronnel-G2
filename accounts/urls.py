@@ -19,6 +19,7 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("dashboard/member/", views.member_dashboard, name="member_dashboard"),
     path("dashboard/moderator/", views.moderator_dashboard, name="moderator_dashboard"),
+    path("dashboard/moderator/rants/", views.moderator_rants, name="moderator_rants"),
     path("profile/", views.profile, name="profile"),
     path("profile/edit/", views.edit_profile, name="edit_profile"),
 ]

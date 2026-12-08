@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Talk to someone{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Talk to someone</h1>
+    <p>Get matched one-to-one with another member who wants to share or to listen.</p>
+  </div>
+  <a class="btn ghost" href="{% url 'connect:chats' %}">My chats{% if active_chats %} ({{ active_chats }}){% endif %}</a>
+</div>
+
+<div class="split">
+  <section class="split-main">
+    {% if waiting %}
+      <div class="card form-card">
+        <span class="badge">Waiting for a match</span>
+        <h2 style="margin-top:12px">Looking for {% if waiting.role == 'share' %}a listener{% else %}someone who wants to share{% endif %}&hellip;</h2>
+        <p class="muted">{% if waiting.tag %}Topic: {{ waiting.tag.name }}. {% endif %}Requests stay open for 24 hours. Check back here or in <a href="{% url 'connect:chats' %}">My chats</a>; once someone is matched with you, the chat appears there.</p>
+        <form method="post" action="{% url 'connect:cancel' %}">
+          {% csrf_token %}
+          <button class="btn ghost" type="submit">Cancel request</button>
+        </form>
+      </div>
+    {% else %}
+      <form class="card form-card" method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="msg error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+        {% include "includes/field.html" with field=form.role %}
+        {% include "includes/field.html" with field=form.tag %}
+        <div class="form-actions">
+          <button class="btn" type="submit">Find a match</button>
+        </div>
+      </form>
+    {% endif %}
+  </section>
+
+  <aside class="split-side">
+    <div class="card side-card">
+      <h3>How matching works</h3>
+      <ul class="tips">
+        <li><strong>Share</strong> pairs you with someone who chose <strong>Listen</strong>, and the other way round.</li>
+        <li>Picking a topic prefers people who picked the same one.</li>
+        <li>You can end a chat, block, or report someone at any time.</li>
+        <li>Chats are private. Moderators only see messages that someone reports.</li>
+      </ul>
+    </div>
+    <div class="card side-card">
+      <h3>In a hard place?</h3>
+      <p class="muted">Peer chat isn't crisis care. See the <a href="{% url 'wellbeing:resources' %}">free hotlines</a>.</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

@@ -368,9 +368,9 @@ class QueryCountTests(HardeningBase):
             Rant.objects.create(author=self.alice, mood=self.mood, content=f"rant number {i} here")
         self.client.force_login(self.bob)
         self.client.get(reverse("board:list"))  # warm up (session, etc.)
-        with self.assertNumQueries(6):
+        with self.assertNumQueries(7):
             self.client.get(reverse("board:list"))
         for i in range(8, 16):
             Rant.objects.create(author=self.alice, mood=self.mood, content=f"rant number {i} here")
-        with self.assertNumQueries(6):  # same number with twice as many rants
+        with self.assertNumQueries(7):  # same number with twice as many rants
             self.client.get(reverse("board:list"))
