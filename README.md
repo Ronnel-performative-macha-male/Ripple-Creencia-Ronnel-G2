@@ -12,7 +12,7 @@ Stack: Django 6.1, PostgreSQL (Supabase), Django templates.
 
 ## Deployment Link
 
-**https://YOUR-SERVICE-NAME.onrender.com**  <!-- replace after your first successful deploy -->
+**https://ripple-creencia-ronnel-g2.onrender.com**
 
 Hosted on Render (free web service) with a Supabase PostgreSQL database, served over HTTPS.
 Free Render services sleep when idle, so the first request after a while can take 30-60 seconds.
@@ -134,8 +134,9 @@ mood check-ins, matching rules, private chat, blocking, reporting and the modera
    `accounts/management/commands/seed_demo.py`.
 3. **Pull Requests.** `deploy/production-settings` -> `develop`, then `develop` -> `main`. Render deploys from `main`.
 4. **Render service.** New + -> Web Service -> connect this GitHub repository, branch `main`.
-   - Runtime: Python 3 - Plan: Free
-   - Build command: `./build.sh` (use `bash build.sh` if Render reports "permission denied")
+   - Runtime: Python 3 - Plan: Free - Region: Oregon (US West)
+   - Root directory: left blank (`manage.py` is in the repository root)
+   - Build command: `bash build.sh`
    - Start command: `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`
 5. **Environment variables** (Render -> Environment; never in the code):
 
@@ -151,11 +152,10 @@ mood check-ins, matching rules, private chat, blocking, reporting and the modera
 
    `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` for the Render domain are added automatically from
    Render's `RENDER_EXTERNAL_HOSTNAME`.
-6. **Deploy.** `build.sh` installs packages, runs `collectstatic`, applies all migrations to the hosted database,
-   then seeds the tags and test accounts.
+6. **Deploy.** Click *Deploy web service*. `build.sh` installs packages, runs `collectstatic`, applies all migrations
+   to the hosted database, then seeds the tags and test accounts. Render redeploys automatically on every push to `main`.
 7. **Verify** over HTTPS: log in with each test account, open a made-up URL such as `/board/99999/` to see the
    custom 404 page, and confirm the page is styled.
-8. Paste the live URL into **Deployment Link** above and on the SRS cover page.
 
 Generate a secret key with
 `python -c "from django.core.management.utils import get_random_secret_key as g; print(g())"`.
